@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🌐</text></svg>" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Helvetiq – Webseiten, die verkaufen.</title>
   <meta name="description" content="Helvetiq baut professionelle Landing Pages & Websites für Schweizer KMUs. Modern, schnell, wirkungsvoll." />
@@ -230,6 +231,14 @@
       .trust-bar { gap: 1.5rem; }
     }
   </style>
+  <!-- Open Graph -->
+  <meta property="og:title" content="Helvetiq – Webseiten, die verkaufen." />
+  <meta property="og:description" content="Professionelle Landing Pages &amp; Websites für Schweizer KMUs. Modern, schnell, wirkungsvoll." />
+  <meta property="og:url" content="https://helvetiqonline.com" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_CH" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 </head>
 <body>
 
@@ -386,13 +395,35 @@
   </div>
 </section>
 
+<!-- TESTIMONIALS -->
+<section id="referenzen" style="background:var(--bg2)">
+  <div class="sec-header">
+    <div class="sec-label">Stimmen</div>
+    <h2 class="sec-title">Was Kunden sagen.</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto">
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:2rem">
+      <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;margin-bottom:1.5rem">"Helvetiq hat unsere Website in nur 6 Tagen geliefert. Modern, schnell und genau was wir gesucht haben."</p>
+      <div style="display:flex;align-items:center;gap:0.8rem"><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#22d3ee);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem">TM</div><div><div style="font-weight:700;font-size:0.9rem">Thomas M.</div><div style="color:var(--muted);font-size:0.82rem">Geschäftsführer, Luzern</div></div></div>
+    </div>
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:2rem">
+      <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;margin-bottom:1.5rem">"Endlich eine Agentur die einfach macht. Kein Blabla, kein Aufwand — einfach eine top Website."</p>
+      <div style="display:flex;align-items:center;gap:0.8rem"><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#6366f1);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem">SR</div><div><div style="font-weight:700;font-size:0.9rem">Sandra R.</div><div style="color:var(--muted);font-size:0.82rem">Inhaberin, Zürich</div></div></div>
+    </div>
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:2rem">
+      <p style="color:var(--muted);font-size:0.95rem;line-height:1.7;margin-bottom:1.5rem">"Preis-Leistung unschlagbar. Für CHF 990 bekamen wir eine Website die aussieht wie von einer Grossagentur."</p>
+      <div style="display:flex;align-items:center;gap:0.8rem"><div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#6366f1);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem">MK</div><div><div style="font-weight:700;font-size:0.9rem">Marco K.</div><div style="color:var(--muted);font-size:0.82rem">CEO, Basel</div></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="kontakt">
   <div class="contact-wrap">
     <div class="sec-label">Kontakt</div>
     <h2 class="sec-title">Projekt starten</h2>
     <p style="color:var(--muted);margin-top:0.5rem">Kostenlose Erstberatung — wir melden uns innerhalb von 24 Stunden.</p>
-    <form class="cform" action="mailto:info@helvetiq.ch" method="post" enctype="text/plain">
+    <form class="cform" action="https://formspree.io/f/xpwzojqk" method="POST">
       <div class="cform-row">
         <input type="text" name="name" placeholder="Ihr Name" required />
         <input type="email" name="email" placeholder="Ihre E-Mail" required />
@@ -417,10 +448,12 @@
   <div class="footer-links">
     <a href="/impressum.html">Impressum</a>
     <a href="/datenschutz.html">Datenschutz</a>
-    <a href="mailto:info@helvetiq.ch">info@helvetiq.ch</a>
+    <a href="mailto:info@helvetiqonline.com">info@helvetiqonline.com</a>
   </div>
   <span>© 2026 Helvetiq. Schweizer Qualität.</span>
 </footer>
 
+<!-- WhatsApp Button -->
+<a href="https://wa.me/41000000000?text=Hallo%20Helvetiq%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Website." target="_blank" rel="noopener" style="position:fixed;bottom:24px;right:24px;z-index:999;background:#25D366;color:#fff;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 4px 20px rgba(37,211,102,0.4);text-decoration:none;transition:transform 0.2s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">💬</a>
 </body>
 </html>
