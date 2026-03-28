@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helvetiq – Webseiten, die verkaufen.</title>
+  <meta name="description" content="Helvetiq baut professionelle Landing Pages & Websites für Schweizer KMUs. Modern, schnell, wirkungsvoll." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-glow: rgba(99,102,241,0.35);
+      --accent: #22d3ee;
+      --bg: #080b14;
+      --bg2: #0e1525;
+      --bg3: #131c30;
+      --text: #f1f5f9;
+      --muted: #64748b;
+      --border: rgba(255,255,255,0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 6%;
+      background: rgba(8,11,20,0.85);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .logo {
+      font-size: 1.4rem; font-weight: 900; letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff 40%, var(--primary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--primary); color: #fff;
+      padding: 0.55rem 1.3rem; border-radius: 8px;
+      text-decoration: none; font-size: 0.88rem; font-weight: 700;
+      box-shadow: 0 0 20px var(--primary-glow);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { box-shadow: 0 0 30px var(--primary-glow); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 5rem 6%;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 800px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.3);
+      color: #a5b4fc; padding: 0.35rem 1rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 2rem;
+    }
+    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900; line-height: 1.08; letter-spacing: -0.03em;
+      max-width: 900px; margin-bottom: 1.5rem;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(135deg, #818cf8 0%, #22d3ee 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.15rem; color: var(--muted); max-width: 560px;
+      margin-bottom: 2.8rem; line-height: 1.75;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-main {
+      background: var(--primary); color: #fff;
+      padding: 0.9rem 2.2rem; border-radius: 10px;
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      box-shadow: 0 4px 24px var(--primary-glow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-main:hover { transform: translateY(-3px); box-shadow: 0 8px 32px var(--primary-glow); }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      padding: 0.9rem 2.2rem; border-radius: 10px; border: 1px solid var(--border);
+      text-decoration: none; font-weight: 600; font-size: 1rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--primary); background: rgba(99,102,241,0.06); }
+
+    /* TRUST BAR */
+    .trust-bar {
+      padding: 1.5rem 6%; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+      background: var(--bg2);
+    }
+    .trust-item { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); font-size: 0.88rem; font-weight: 500; }
+    .trust-item span { color: var(--accent); font-size: 1rem; }
+
+    /* ── SERVICES ── */
+    section { padding: 6rem 6%; }
+    .sec-label {
+      display: inline-block; color: var(--primary);
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 0.8rem;
+    }
+    .sec-title { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+    .sec-sub { color: var(--muted); font-size: 1.05rem; max-width: 500px; }
+    .sec-header { margin-bottom: 3.5rem; }
+
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .scard {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 16px;
+      padding: 2rem; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .scard::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .scard:hover { border-color: rgba(99,102,241,0.3); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+    .scard:hover::before { opacity: 1; }
+    .scard-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+    .scard h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .scard p { color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
+
+    /* ── PROCESS ── */
+    .process { background: var(--bg2); }
+    .process-steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem; max-width: 1000px; margin: 0 auto;
+    }
+    .step { display: flex; flex-direction: column; gap: 0.8rem; }
+    .step-num {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 800; color: var(--primary);
+    }
+    .step h3 { font-size: 1rem; font-weight: 700; }
+    .step p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; max-width: 960px; margin: 0 auto;
+    }
+    .pcard {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 16px;
+      padding: 2.2rem; display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .pcard.featured {
+      border-color: var(--primary);
+      box-shadow: 0 0 40px var(--primary-glow);
+      background: var(--bg3);
+      position: relative;
+    }
+    .pcard.featured::before {
+      content: 'Beliebt';
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--primary); color: #fff;
+      font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.9rem;
+      border-radius: 999px; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .pcard h3 { font-size: 1rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .pcard .price { font-size: 2.5rem; font-weight: 900; letter-spacing: -0.03em; }
+    .pcard .price span { font-size: 1rem; font-weight: 500; color: var(--muted); }
+    .pcard ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; flex: 1; }
+    .pcard ul li { font-size: 0.92rem; color: var(--muted); display: flex; gap: 0.6rem; align-items: flex-start; }
+    .pcard ul li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .pcard .btn-main, .pcard .btn-ghost { text-align: center; }
+
+    /* ── CONTACT ── */
+    .contact-wrap {
+      max-width: 640px; margin: 0 auto;
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 20px;
+      padding: 3rem;
+    }
+    .cform { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .cform-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .cform input, .cform textarea, .cform select {
+      padding: 0.85rem 1rem;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text); font-family: 'Inter', sans-serif;
+      font-size: 0.95rem; outline: none; transition: border-color 0.2s;
+    }
+    .cform input:focus, .cform textarea:focus, .cform select:focus { border-color: var(--primary); }
+    .cform textarea { min-height: 120px; resize: vertical; }
+    .cform button {
+      background: var(--primary); color: #fff; border: none;
+      padding: 1rem; border-radius: 8px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 4px 20px var(--primary-glow);
+    }
+    .cform button:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 6%;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--text); }
+    .footer-links { display: flex; gap: 1.5rem; }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .cform-row { grid-template-columns: 1fr; }
+      .trust-bar { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Helvetiq</a>
+  <ul class="nav-links">
+    <li><a href="#services">Leistungen</a></li>
+    <li><a href="#process">Ablauf</a></li>
+    <li><a href="#preise">Preise</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="#kontakt" class="nav-cta">Kostenlos anfragen →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><span></span> Schweizer Web-Agentur</div>
+  <h1>Webseiten, die<br /><span class="grad">wirklich verkaufen.</span></h1>
+  <p>Helvetiq baut professionelle Landing Pages & Websites für Schweizer KMUs — modern, schnell und auf Kunden ausgerichtet.</p>
+  <div class="hero-btns">
+    <a href="#kontakt" class="btn-main">Jetzt Projekt starten</a>
+    <a href="#services" class="btn-ghost">Leistungen ansehen</a>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span>⚡</span> Lieferung in 7 Tagen</div>
+  <div class="trust-item"><span>🔒</span> DSGVO-konform</div>
+  <div class="trust-item"><span>🇨🇭</span> Schweizer Qualität</div>
+  <div class="trust-item"><span>📱</span> Mobile-First</div>
+  <div class="trust-item"><span>🔍</span> SEO-optimiert</div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-header">
+    <div class="sec-label">Leistungen</div>
+    <h2 class="sec-title">Alles, was dein Business braucht.</h2>
+    <p class="sec-sub">Wir übernehmen alles — von der ersten Idee bis zur fertigen, live geschalteten Website.</p>
+  </div>
+  <div class="services-grid">
+    <div class="scard">
+      <div class="scard-icon">🎯</div>
+      <h3>Landing Pages</h3>
+      <p>Konversionsstarke Seiten die Besucher in Kunden verwandeln. Klar, überzeugend, ohne Ablenkung.</p>
+    </div>
+    <div class="scard">
+      <div class="scard-icon">🌐</div>
+      <h3>Firmen-Websites</h3>
+      <p>Professioneller Online-Auftritt für KMUs. Responsive, schnell geladen, und auf Ihr Unternehmen zugeschnitten.</p>
+    </div>
+    <div class="scard">
+      <div class="scard-icon">🔍</div>
+      <h3>SEO & Sichtbarkeit</h3>
+      <p>Damit Google Sie findet. Technische Optimierung, lokales SEO und Keyword-Strategie für mehr organische Besucher.</p>
+    </div>
+    <div class="scard">
+      <div class="scard-icon">✏️</div>
+      <h3>Texte & Content</h3>
+      <p>Überzeugender Content, der Ihre Botschaft klar transportiert — auf Deutsch, auf den Punkt.</p>
+    </div>
+    <div class="scard">
+      <div class="scard-icon">☁️</div>
+      <h3>Hosting & Wartung</h3>
+      <p>Sicheres Schweizer Hosting, SSL, regelmässige Updates — Sie müssen sich um nichts kümmern.</p>
+    </div>
+    <div class="scard">
+      <div class="scard-icon">🔄</div>
+      <h3>Redesign & Optimierung</h3>
+      <p>Alte Website? Wir machen sie modern, schneller und konversionsstärker — ohne Datenverlust.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="sec-header">
+    <div class="sec-label">Ablauf</div>
+    <h2 class="sec-title">In 4 Schritten zur fertigen Website.</h2>
+    <p class="sec-sub">Einfach, transparent und ohne Überraschungen.</p>
+  </div>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Briefing</h3>
+      <p>Kostenloses Erstgespräch — wir klären Ziele, Wünsche und Budget in 30 Minuten.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Konzept & Design</h3>
+      <p>Wir entwickeln ein massgeschneidertes Design-Konzept. Kein Template, kein Copy-Paste.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Umsetzung</h3>
+      <p>Ihre Website wird gebaut, getestet und für alle Geräte optimiert — in der Regel in 7 Werktagen.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Go Live</h3>
+      <p>Wir schalten live, konfigurieren Hosting & Domain und unterstützen Sie beim Start.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="preise">
+  <div class="sec-header">
+    <div class="sec-label">Preise</div>
+    <h2 class="sec-title">Klare Preise. Keine Überraschungen.</h2>
+    <p class="sec-sub">Alle Pakete beinhalten Design, Entwicklung, SEO-Grundoptimierung und 1 Monat Support.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pcard">
+      <h3>Starter</h3>
+      <div class="price">CHF 490 <span>einmalig</span></div>
+      <ul>
+        <li>1-seitige Landing Page</li>
+        <li>Mobile-optimiert</li>
+        <li>Kontaktformular</li>
+        <li>SSL & Hosting (1 Jahr)</li>
+        <li>Lieferung in 5 Tagen</li>
+      </ul>
+      <a href="#kontakt" class="btn-ghost">Anfragen</a>
+    </div>
+    <div class="pcard featured">
+      <h3>Business</h3>
+      <div class="price">CHF 990 <span>einmalig</span></div>
+      <ul>
+        <li>Bis zu 5 Seiten</li>
+        <li>Individuelles Design</li>
+        <li>SEO-Optimierung</li>
+        <li>Google Analytics</li>
+        <li>SSL & Hosting (1 Jahr)</li>
+        <li>3 Monate Support</li>
+      </ul>
+      <a href="#kontakt" class="btn-main">Jetzt starten</a>
+    </div>
+    <div class="pcard">
+      <h3>Premium</h3>
+      <div class="price">CHF 1'990 <span>einmalig</span></div>
+      <ul>
+        <li>Unbegrenzte Seiten</li>
+        <li>Premium Design</li>
+        <li>Vollständiges SEO-Setup</li>
+        <li>CMS-Integration</li>
+        <li>Performance-Optimierung</li>
+        <li>12 Monate Support</li>
+      </ul>
+      <a href="#kontakt" class="btn-ghost">Anfragen</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt">
+  <div class="contact-wrap">
+    <div class="sec-label">Kontakt</div>
+    <h2 class="sec-title">Projekt starten</h2>
+    <p style="color:var(--muted);margin-top:0.5rem">Kostenlose Erstberatung — wir melden uns innerhalb von 24 Stunden.</p>
+    <form class="cform" action="mailto:info@helvetiq.ch" method="post" enctype="text/plain">
+      <div class="cform-row">
+        <input type="text" name="name" placeholder="Ihr Name" required />
+        <input type="email" name="email" placeholder="Ihre E-Mail" required />
+      </div>
+      <input type="text" name="firma" placeholder="Firmenname (optional)" />
+      <select name="paket">
+        <option value="" disabled selected>Paket wählen (optional)</option>
+        <option>Starter – CHF 490</option>
+        <option>Business – CHF 990</option>
+        <option>Premium – CHF 1'990</option>
+        <option>Individuell / Noch unklar</option>
+      </select>
+      <textarea name="nachricht" placeholder="Was haben Sie vor? Kurze Beschreibung genügt..."></textarea>
+      <button type="submit">Kostenlos anfragen →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo" style="font-size:1.1rem">Helvetiq</a>
+  <div class="footer-links">
+    <a href="/impressum.html">Impressum</a>
+    <a href="/datenschutz.html">Datenschutz</a>
+    <a href="mailto:info@helvetiq.ch">info@helvetiq.ch</a>
+  </div>
+  <span>© 2026 Helvetiq. Schweizer Qualität.</span>
+</footer>
+
+</body>
+</html>
